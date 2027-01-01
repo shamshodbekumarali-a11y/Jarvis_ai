@@ -18,8 +18,9 @@ jobs:
           channel: 'stable'
       - run: flutter create --project-name jarvis_ai .
       - run: flutter pub get
-      - run: flutter build apk --release
+      - run: flutter build apk --release --dart-define=GEMINI_API_KEY=${{ secrets.GEMINI_API_KEY }}
       - uses: actions/upload-artifact@v4
         with:
           name: jarvis-apk
           path: build/app/outputs/flutter-apk/app-release.apk
+
