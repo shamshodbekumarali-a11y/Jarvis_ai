@@ -1,0 +1,29 @@
+name: jarvis_ai
+description: "J.A.R.V.I.S. AI Assistant"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.2.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.2.2
+  shared_preferences: ^2.3.2
+  flutter_tts: ^4.0.2
+  speech_to_text: ^7.0.0
+  battery_plus: ^6.0.3
+  torch_light: ^1.1.0
+  vibration: ^2.0.0
+  pdf: ^3.11.1
+  path_provider: ^2.1.4
+  open_filex: ^4.5.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
