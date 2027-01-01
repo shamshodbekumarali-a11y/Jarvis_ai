@@ -52,7 +52,9 @@ class JarvisHome extends StatefulWidget {
 }
 
 class _JarvisHomeState extends State<JarvisHome> {
-  final String apiKey = "final String apiKey = "YOUR_API_KEY";
+  final String apiKey = const String.fromEnvironment('GEMINI_API_KEY');
+
+
 
   late final String apiUrl =
       "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=$apiKey";
