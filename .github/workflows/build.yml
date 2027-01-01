@@ -27,10 +27,38 @@ jobs:
             sed -i 's/minSdkVersion.*/minSdkVersion 24/' android/app/build.gradle
             sed -i 's/targetSdkVersion.*/targetSdkVersion 35/' android/app/build.gradle
           fi
+          if [ -f android/build.gradle ]; then
+            cat << 'EOF' >> android/build.gradle
+          subprojects {
+              afterEvaluate { project ->
+                  if (project.hasProperty('android')) {
+                      project.android {
+                          compileSdkVersion 36
+                      }
+                  }
+              }
+          }
+          EOF
+          fi
+          if [ -f android/build.gradle.kts ]; then
+            cat << 'EOF' >> android/build.gradle.kts
+          subprojects {
+              afterEvaluate {
+                  extensions.findByName("android")?.let {
+                      try {
+                          val method = it.javaClass.getMethod("compileSdkVersion", Int::class.javaPrimitiveType)
+                          method.invoke(it, 36)
+                      } catch (_: Exception) {}
+                  }
+              }
+          }
+          EOF
+          fi
       - run: flutter pub get
       - run: flutter build apk --release --dart-define=GEMINI_API_KEY=${{ secrets.GEMINI_API_KEY }}
       - uses: actions/upload-artifact@v4
         with:
           name: jarvis-apk
           path: build/app/outputs/flutter-apk/app-release.apk
+
 
