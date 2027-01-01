@@ -62,7 +62,7 @@ class _JarvisHomeState extends State<JarvisHome> {
   final TextEditingController _controller = TextEditingController();
   final ScrollController _scrollController = ScrollController();
   final List<ChatMessage> _messages = [];
-  final List> _history = [];
+  final List<dynamic> _history = [];
 
   final FlutterTts _tts = FlutterTts();
   final stt.SpeechToText _speech = stt.SpeechToText();
